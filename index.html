@@ -5,27 +5,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CubixWorld TechnoMagic Quests</title>
-    <link rel="icon" type="image/x-icon" href="https://cubixworld.net/favicon.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="64x64" href="img/cubixworld-64.png">
+    <link rel="apple-touch-icon" href="img/cubixworld-512.png">
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Сбалансированная палитра Cubix-стиля */
-            --bg-main: #181920;
-            --bg-sidebar: #1e1f28;
-            --bg-card: #22232e;
-            --bg-card-hover: #2b2d3b;
-            --bg-input: #15161d;
-            --border-color: #2e303e;
+            /* Палитра TechnoMagic: ночь, латунь и магия (как на странице статуса заявки) */
+            --night: #1e2033;
+            --brass: #c9a45c;
+            --arcane: #a487ec;
 
-            --text-main: #e2e8f0;
-            --text-muted: #798299;
-            --text-accent: #a78bfa;
-            --text-gold: #fbbf24;
+            --bg-main: var(--night);
+            --bg-sidebar: rgba(36, 38, 62, 0.88);
+            --bg-card: rgba(44, 47, 76, 0.9);
+            --bg-card-hover: rgba(54, 57, 92, 0.95);
+            --bg-input: #1a1c2e;
+            --border-color: #3c4063;
 
-            --dot-neon: #00f0ff;
-            --dot-gold: #ffd700;
-            --dot-magenta: #ff00ea;
-            --dot-green: #00ff88;
+            --text-main: #e6e3f2;
+            --text-muted: #a5a2bd;
+            --text-accent: var(--arcane);
+            --text-gold: var(--brass);
+
+            --dot-neon: #7eb6ff;
+            --dot-gold: var(--brass);
+            --dot-magenta: var(--arcane);
+            --dot-green: #6fcf97;
+
+            --display: 'Tektur', 'Manrope', system-ui, sans-serif;
         }
 
         /* Полностью темный кастомный скроллбар */
@@ -38,13 +45,17 @@
             background: var(--bg-main);
         }
 
+        ::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+
         ::-webkit-scrollbar-thumb {
-            background: #3f4254;
+            background: #3c4063;
             border-radius: 4px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #565a73;
+            background: var(--arcane);
         }
 
         html {
@@ -53,8 +64,11 @@
 
         body {
             margin: 0;
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-main);
+            font-family: 'Manrope', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background:
+                radial-gradient(60rem 30rem at 60% -10rem, rgba(164, 135, 236, 0.16), transparent 70%),
+                var(--bg-main);
             color: var(--text-main);
             display: flex;
             height: 100vh;
@@ -132,7 +146,8 @@
             text-transform: uppercase;
             letter-spacing: 2.5px;
             white-space: nowrap;
-            background: linear-gradient(180deg, #a78bfa 0%, #60a5fa 50%, #34d399 100%);
+            font-family: var(--display);
+            background: linear-gradient(180deg, var(--brass) 0%, var(--arcane) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -185,18 +200,32 @@
         }
 
         .logo-line1 {
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font: 700 0.8rem/1 var(--display);
+            letter-spacing: 0.04em;
+            color: var(--brass);
+            text-shadow: 0 0 14px rgba(201, 164, 92, 0.55);
+        }
+
+        .logo-gem {
+            width: 22px;
+            height: 22px;
+            filter: drop-shadow(0 0 8px rgba(164, 135, 236, 0.55));
         }
 
         .logo-line2 {
-            font-size: 0.95rem;
-            font-weight: 800;
-            letter-spacing: 0.3px;
-            background: linear-gradient(90deg, #a78bfa 0%, #60a5fa 50%, #34d399 100%);
+            margin-top: 6px;
+            font: 700 1.02rem/1.3 var(--display);
+            letter-spacing: -0.01em;
+            /* Перелив: латунь и магия проходят по тексту */
+            background: linear-gradient(100deg,
+                #e6e3f2 0%, #e6e3f2 38%,
+                #f0d39a 46%, var(--arcane) 54%,
+                #e6e3f2 62%, #e6e3f2 100%);
+            background-size: 300% 100%;
+            animation: shimmer 7s ease-in-out infinite;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -237,14 +266,14 @@
         }
 
         .menu-list li.active {
-            background: rgba(167, 139, 250, 0.12);
+            background: linear-gradient(90deg, rgba(164, 135, 236, 0.2), rgba(164, 135, 236, 0.06));
             color: var(--text-main);
-            font-weight: 600;
+            font-weight: 700;
             border-left: 3px solid var(--text-accent);
-            border-radius: 0 6px 6px 0;
+            border-radius: 0 8px 8px 0;
             padding-left: 9px;
-            box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.08),
-                        0 0 8px rgba(167, 139, 250, 0.08);
+            box-shadow: inset 0 0 0 1px rgba(164, 135, 236, 0.12),
+                        0 0 18px -4px rgba(164, 135, 236, 0.45);
         }
 
         .menu-count {
@@ -281,15 +310,18 @@
             box-sizing: border-box;
             background-color: var(--bg-input);
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: 10px;
             color: var(--text-main);
-            font-size: 0.9rem;
+            font: 600 0.95rem/1.2 'Manrope', system-ui, sans-serif;
             outline: none;
-            transition: 0.2s;
+            transition: border-color 0.2s, box-shadow 0.3s;
         }
+
+        .search-input::placeholder { color: #75738f; font-weight: 400; }
 
         .search-input:focus {
             border-color: var(--text-accent);
+            box-shadow: 0 0 0 3px rgba(164, 135, 236, 0.25), 0 0 28px rgba(164, 135, 236, 0.25);
         }
 
         .quests-view {
@@ -304,11 +336,9 @@
             display: flex;
             align-items: center;
             text-align: center;
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            color: var(--brass);
+            font: 700 0.95rem/1.2 var(--display);
+            letter-spacing: 0.02em;
             margin: 30px 0 15px 0;
         }
 
@@ -318,6 +348,9 @@
             flex: 1;
             border-bottom: 1px solid var(--border-color);
         }
+
+        .category-header::before { border-image: linear-gradient(90deg, transparent, var(--border-color)) 1; }
+        .category-header::after { border-image: linear-gradient(90deg, var(--border-color), transparent) 1; }
 
         .category-header::before {
             margin-right: 15px;
@@ -345,7 +378,7 @@
         .card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: 10px;
             padding: 12px 16px;
             display: flex;
             justify-content: space-between;
@@ -363,9 +396,9 @@
 
         .card:hover {
             background-color: var(--bg-card-hover);
-            border-color: #43465e;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border-color: rgba(164, 135, 236, 0.55);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px -12px var(--arcane);
         }
 
         .card-left {
@@ -405,22 +438,22 @@
         /* Цвета индикаторов */
         .dot-neon {
             background: var(--dot-neon);
-            box-shadow: 0 0 6px rgba(0, 240, 255, 0.4);
+            box-shadow: 0 0 0 3px rgba(126, 182, 255, 0.18), 0 0 8px rgba(126, 182, 255, 0.6);
         }
 
         .dot-gold {
             background: var(--dot-gold);
-            box-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+            box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.18), 0 0 8px rgba(201, 164, 92, 0.6);
         }
 
         .dot-magenta {
             background: var(--dot-magenta);
-            box-shadow: 0 0 6px rgba(255, 0, 234, 0.4);
+            box-shadow: 0 0 0 3px rgba(164, 135, 236, 0.18), 0 0 8px rgba(164, 135, 236, 0.6);
         }
 
         .dot-green {
             background: var(--dot-green);
-            box-shadow: 0 0 6px rgba(0, 255, 136, 0.4);
+            box-shadow: 0 0 0 3px rgba(111, 207, 151, 0.18), 0 0 8px rgba(111, 207, 151, 0.6);
         }
 
         /* --- МОДАЛЬНОЕ ОКНО --- */
@@ -443,23 +476,45 @@
             pointer-events: all;
         }
 
+        @property --angle {
+            syntax: '<angle>';
+            inherits: false;
+            initial-value: 0deg;
+        }
+
         .modal-box {
-            background: #1e1f28;
-            border: 1px solid #3c3266;
-            border-radius: 10px;
+            isolation: isolate;
+            background: linear-gradient(160deg, #303352, #24263e);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
             width: 90%;
             max-width: 500px;
             max-height: 85vh;
             overflow-y: auto;
             padding: 24px;
             position: relative;
-            transform: translateY(15px);
-            transition: 0.3s;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transform: translateY(18px) scale(0.98);
+            transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 10px 40px -12px var(--arcane);
+        }
+
+        .modal-box::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            z-index: -1;
+            border-radius: inherit;
+            padding: 1px;
+            background: conic-gradient(from var(--angle), transparent 0deg, var(--arcane) 60deg, transparent 140deg, transparent 360deg);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: orbit 5s linear infinite;
+            pointer-events: none;
         }
 
         .modal-overlay.active .modal-box {
-            transform: translateY(0);
+            transform: none;
         }
 
         .modal-close {
@@ -478,8 +533,7 @@
         }
 
         .m-title {
-            font-size: 1.2rem;
-            font-weight: 600;
+            font: 700 1.35rem/1.25 var(--display);
             margin: 0 0 5px 0;
         }
 
@@ -503,14 +557,14 @@
 
         .m-line-name {
             color: var(--text-gold);
-            font-size: 0.9rem;
-            font-weight: 500;
+            font-size: 0.95rem;
+            font-weight: 700;
         }
 
         .m-desc {
-            font-size: 0.9rem;
-            color: #d1d5db;
-            line-height: 1.5;
+            font-size: 0.92rem;
+            color: #d6d3e6;
+            line-height: 1.6;
         }
 
         .m-req-list {
@@ -523,7 +577,7 @@
             position: relative;
             padding-left: 14px;
             font-size: 0.88rem;
-            color: #d1d5db;
+            color: #d6d3e6;
             margin-bottom: 4px;
             cursor: pointer;
         }
@@ -532,11 +586,11 @@
             content: '•';
             position: absolute;
             left: 0;
-            color: var(--text-muted);
+            color: var(--brass);
         }
 
         .m-req-list li:hover {
-            color: var(--text-main);
+            color: var(--arcane);
             text-decoration: underline;
         }
 
@@ -551,6 +605,37 @@
             color: var(--text-muted);
             margin-top: 60px;
             font-size: 0.9rem;
+        }
+
+        /* --- ЭФФЕКТЫ --- */
+
+        .sparks {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .sidebar-container,
+        .main-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .top-bar {
+            background-color: rgba(36, 38, 62, 0.75) !important;
+            backdrop-filter: blur(6px);
+        }
+
+        @keyframes shimmer {
+            0%, 15% { background-position: 100% 0; }
+            65%, 100% { background-position: 0 0; }
+        }
+
+        @keyframes orbit { to { --angle: 360deg; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
 
         /* ============================================
@@ -717,11 +802,8 @@
             }
 
             .drawer-title {
-                font-size: 0.85rem;
-                font-weight: 700;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-                color: var(--text-accent);
+                font: 700 1rem/1.2 var(--display);
+                color: var(--brass);
             }
 
             .drawer-close {
@@ -788,6 +870,7 @@
 </head>
 
 <body>
+    <canvas id="sparks" class="sparks" aria-hidden="true"></canvas>
 
     <div class="sidebar-container" id="sidebarContainer">
         <!-- Burger button anchored inside the sidebar header -->
@@ -801,7 +884,7 @@
 
         <div class="sidebar" id="sidebar">
             <div class="logo-area">
-                <span class="logo-line1">CubixWorld</span>
+                <span class="logo-line1"><img class="logo-gem" src="img/cubixworld-64.png" alt="" width="22" height="22">CubixWorld</span>
                 <span class="logo-line2">TechnoMagic Quests</span>
             </div>
             <ul class="menu-list" id="menu">
@@ -873,6 +956,7 @@
         </div>
     </div>
 
+    <script src="fx.js"></script>
     <script>
         const contentArea = document.getElementById('contentArea');
         const menu = document.getElementById('menu');
